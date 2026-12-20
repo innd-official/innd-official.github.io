@@ -1,0 +1,11 @@
+{
+  "name": "INND",
+  "short_name": "INND",
+  "start_url": "./",
+  "display": "browser",
+  "background_color": "#050706",
+  "theme_color": "#050706",
+  "related_applications": [
+    { "platform": "webapp", "url": "https://innd-anchor.github.io/manifest.json" }
+  ]
+}
