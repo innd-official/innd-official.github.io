@@ -74,6 +74,10 @@ footer a{color:var(--fg2);text-decoration:none}
 .alt a{color:var(--fg);text-decoration:none;border-bottom:1px solid var(--line)}
 .btn.go[aria-disabled="true"]{opacity:.55;pointer-events:none}
 @media (hover:hover){.btn.go:hover{transform:translateY(-2px)}}
+body .dv-a,body .dv-o,body .dv-d{display:none}
+body.android .dv-a{display:flex}body.android .meta.dv-a,body.android p.dv-a{display:block}
+body.ios .dv-o,body.desk .dv-o{display:flex}
+body.desk p.dv-d{display:block}
 .fadein{opacity:0;transform:translateY(16px);animation:up .9s var(--ease) .15s forwards}
 @keyframes up{to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.fadein{animation:none;opacity:1;transform:none}.ico,.ico rect{animation:none}}
@@ -90,32 +94,32 @@ body.sw [data-i]{opacity:0;filter:blur(7px)}
 </header>
 
 <main class="wrap">
- <div class="dl-note" id="note"></div>
  <article class="feat fadein">
   <div class="feat-top">
    <div class="ico"><svg viewBox="0 0 192 192" aria-hidden="true"><rect class="b1" x="51" y="52" width="90" height="22" rx="4" fill="#fff" fill-opacity=".28"/><rect class="b2" x="51" y="82" width="90" height="22" rx="4" fill="#fff" fill-opacity=".54"/><rect class="b3" x="51" y="112" width="90" height="22" rx="4" fill="#fff"/></svg></div>
    <div><h2>Anchor</h2><p data-i="sub">Самоконтроль и дисциплина</p></div>
   </div>
   <div class="buy">
-   <a class="btn go" id="dl" href="anchor.apk" download="Anchor.apk" style="text-decoration:none"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v10M6 9l4 4 4-4M4 17h12"/></svg><span data-i="btn">Скачать для Android</span></a>
-   <div class="meta" id="meta"></div>
-   <ol class="steps">
+   <a class="btn go dv-a" id="dl" href="anchor.apk" download="Anchor.apk" style="text-decoration:none"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v10M6 9l4 4 4-4M4 17h12"/></svg><span data-i="btn">Скачать для Android</span></a>
+   <a class="btn go dv-o" id="open" href="https://innd-anchor.github.io/" style="text-decoration:none"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v8M16 4l-9 9M13 14v2H4V7h2"/></svg><span data-i="openapp">Открыть Anchor</span></a>
+   <div class="meta dv-a" id="meta"></div>
+   <ol class="steps dv-a">
     <li data-i="s1">Скачай файл и открой его.</li>
     <li data-i="s2">Если телефон спросит, разреши установку из этого источника.</li>
     <li data-i="s3">Если Play Protect предупредит, нажми «Всё равно установить». Так бывает с любым приложением не из магазина.</li>
    </ol>
-   <div class="sh" id="sh" hidden><small data-i="shl">Контрольная сумма SHA-256</small><code id="shv" title="copy"></code></div>
   </div>
  </article>
- <p class="alt"><span data-i="alt">Не Android? Открой Anchor в браузере:</span> <a href="https://innd-anchor.github.io/" data-i="web">открыть</a><br><small data-i="ios">iPhone: Поделиться → «На экран Домой»</small></p>
+ <p class="alt dv-a"><span data-i="alt">Или открой в браузере:</span> <a href="https://innd-anchor.github.io/" data-i="web">открыть</a></p>
+ <p class="alt dv-d"><span data-i="phone">Чтобы скачать для Android, открой эту страницу на телефоне.</span> <a href="#" id="cpl" data-i="copy">Скопировать ссылку</a></p>
 </main>
 <footer style="padding-top:20px"><nav><a href="./" data-i="home">На главную</a></nav>© 2026 INND</footer>
 
 <script>
 var T={
-ru:{sub:'Самоконтроль и дисциплина',btn:'Скачать для Android',s1:'Скачай файл и открой его.',s2:'Если телефон спросит, разреши установку из этого источника.',s3:'Если Play Protect предупредит, нажми «Всё равно установить». Так бывает с любым приложением не из магазина.',shl:'Контрольная сумма SHA-256',alt:'Не Android? Открой Anchor в браузере:',web:'открыть',ios:'iPhone: Поделиться → «На экран Домой»',home:'На главную',ver:'Версия',mb:'МБ',cp:'Скопировано',noa:'Этот файл для Android. На iPhone и компьютере открой Anchor в браузере (ссылка ниже).'},
-en:{sub:'Self-control and discipline',btn:'Download for Android',s1:'Download the file and open it.',s2:'If your phone asks, allow installing from this source.',s3:'If Play Protect warns you, tap “Install anyway”. This happens with any app that is not from the store.',shl:'SHA-256 checksum',alt:'Not on Android? Open Anchor in your browser:',web:'open',ios:'iPhone: Share → “Add to Home Screen”',home:'Home',ver:'Version',mb:'MB',cp:'Copied',noa:'This file is for Android. On iPhone and desktop, open Anchor in the browser (link below).'},
-pl:{sub:'Samokontrola i dyscyplina',btn:'Pobierz na Androida',s1:'Pobierz plik i otwórz go.',s2:'Jeśli telefon zapyta, zezwól na instalację z tego źródła.',s3:'Jeśli Play Protect ostrzeże, wybierz „Zainstaluj mimo to”. Tak jest z każdą aplikacją spoza sklepu.',shl:'Suma kontrolna SHA-256',alt:'Nie Android? Otwórz Anchor w przeglądarce:',web:'otwórz',ios:'iPhone: Udostępnij → „Dodaj do ekranu początkowego”',home:'Strona główna',ver:'Wersja',mb:'MB',cp:'Skopiowano',noa:'Ten plik jest na Androida. Na iPhonie i komputerze otwórz Anchor w przeglądarce (link poniżej).'}
+ru:{sub:'Самоконтроль и дисциплина',openapp:'Открыть Anchor',phone:'Чтобы скачать для Android, открой эту страницу на телефоне.',copy:'Скопировать ссылку',btn:'Скачать для Android',s1:'Скачай файл и открой его.',s2:'Если телефон спросит, разреши установку из этого источника.',s3:'Если Play Protect предупредит, нажми «Всё равно установить». Так бывает с любым приложением не из магазина.',shl:'Контрольная сумма SHA-256',alt:'Или открой в браузере:',web:'открыть',ios:'iPhone: Поделиться → «На экран Домой»',home:'На главную',ver:'Версия',mb:'МБ',cp:'Скопировано',noa:'Этот файл для Android. На iPhone и компьютере открой Anchor в браузере (ссылка ниже).'},
+en:{sub:'Self-control and discipline',openapp:'Open Anchor',phone:'To download for Android, open this page on your phone.',copy:'Copy link',btn:'Download for Android',s1:'Download the file and open it.',s2:'If your phone asks, allow installing from this source.',s3:'If Play Protect warns you, tap “Install anyway”. This happens with any app that is not from the store.',shl:'SHA-256 checksum',alt:'Or open it in your browser:',web:'open',ios:'iPhone: Share → “Add to Home Screen”',home:'Home',ver:'Version',mb:'MB',cp:'Copied',noa:'This file is for Android. On iPhone and desktop, open Anchor in the browser (link below).'},
+pl:{sub:'Samokontrola i dyscyplina',openapp:'Otwórz Anchor',phone:'Aby pobrać na Androida, otwórz tę stronę na telefonie.',copy:'Skopiuj link',btn:'Pobierz na Androida',s1:'Pobierz plik i otwórz go.',s2:'Jeśli telefon zapyta, zezwól na instalację z tego źródła.',s3:'Jeśli Play Protect ostrzeże, wybierz „Zainstaluj mimo to”. Tak jest z każdą aplikacją spoza sklepu.',shl:'Suma kontrolna SHA-256',alt:'Albo otwórz w przeglądarce:',web:'otwórz',ios:'iPhone: Udostępnij → „Dodaj do ekranu początkowego”',home:'Strona główna',ver:'Wersja',mb:'MB',cp:'Skopiowano',noa:'Ten plik jest na Androida. Na iPhonie i komputerze otwórz Anchor w przeglądarce (link poniżej).'}
 };
 var META=null;
 function showMeta(){var d=T[document.documentElement.lang]||T.ru,m=document.getElementById('meta');
@@ -124,7 +128,7 @@ function setL(l){var d=T[l]||T.ru;try{localStorage.setItem('innd-lang',l)}catch(
 [].forEach.call(document.querySelectorAll('[data-i]'),function(e){var v=d[e.getAttribute('data-i')];if(v!=null)e.innerHTML=v});
 document.getElementById('lgcur').textContent=l.toUpperCase();
 [].forEach.call(document.querySelectorAll('#lgm [data-l]'),function(b){b.setAttribute('aria-checked',String(b.getAttribute('data-l')===l))});
-var n=document.getElementById('note');n.textContent=d.noa;showMeta()}
+showMeta()}
 var menu=document.getElementById('lgm'),btn=document.getElementById('lg1');
 function lmOpen(){clearTimeout(menu._t);menu.hidden=false;void menu.offsetWidth;menu.classList.add('on');btn.classList.add('open')}
 function lmClose(){menu.classList.remove('on');btn.classList.remove('open');clearTimeout(menu._t);menu._t=setTimeout(function(){if(!menu.classList.contains('on'))menu.hidden=true},320)}
@@ -136,12 +140,13 @@ if(!menu.hidden)lmClose()});
 var l0='ru';try{l0=localStorage.getItem('innd-lang')||''}catch(e){}if(!T[l0]){var nl0=(navigator.language||'ru').slice(0,2);l0=T[nl0]?nl0:'ru'}
 setL(l0);
 var ua=navigator.userAgent||'',isA=/Android/i.test(ua);
-if(!isA){document.getElementById('note').classList.add('on')}
+var isI=/iPhone|iPad|iPod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+document.body.classList.add(isA?'android':isI?'ios':'desk');
+var cp=document.getElementById('cpl');if(cp)cp.addEventListener('click',function(e){e.preventDefault();var d=T[document.documentElement.lang]||T.ru;try{navigator.clipboard.writeText(location.href);var o=cp.textContent;cp.textContent=d.cp;setTimeout(function(){cp.textContent=o},1200)}catch(x){}})
 // version, size and checksum come from anchor.json, written by the update script next to anchor.apk
 fetch('anchor.json?'+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){
 if(!j)return;META=j;showMeta();
-if(j.sha256){var s=document.getElementById('sh');s.hidden=false;var c=document.getElementById('shv');c.textContent=j.sha256;
-c.addEventListener('click',function(){try{navigator.clipboard.writeText(j.sha256);c.classList.add('ok');var d=T[document.documentElement.lang]||T.ru;var o=c.textContent;c.textContent=d.cp;setTimeout(function(){c.textContent=o;c.classList.remove('ok')},1200)}catch(e){}})}
+if(j.sha256){document.getElementById('dl').setAttribute('href','anchor.apk?v='+String(j.sha256).slice(0,10))}
 }).catch(function(){});
 </script>
 </body>
